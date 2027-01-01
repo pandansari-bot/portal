@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b26">
+  <meta name="description" content="Portal manajemen Warkop Pandan Sari">
+  <title>Masuk — Warkop Pandan Sari</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+  <script defer src="./login.js"></script>
+</head>
+<body data-page="login">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="login-layout">
+    <section class="login-story">
+      <a class="brand" href="./index.html" aria-label="Warkop Pandan Sari">
+        <span class="brand-mark">
+          <img id="brand-logo" src="./logo.png" alt="" hidden>
+          <span id="brand-fallback">PS</span>
+        </span>
+        <span class="brand-copy"><strong>pandan sari</strong><small>WARKOP &amp; KITCHEN</small></span>
+      </a>
+      <div class="story-copy">
+        <span class="eyebrow"><i></i> YOUR DAILY OPERATIONS, IN SYNC</span>
+        <h1>Good coffee.<br><em>Better business.</em></h1>
+        <p>Kelola transaksi, persediaan, dan performa menu dari satu ruang kerja yang sederhana.</p>
+      </div>
+      <div class="story-bottom"><span>EST. WITH CARE</span><span>01 / 04</span></div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-card glass-card">
+        <div class="mobile-brand brand">
+          <span class="brand-mark"><img class="mobile-logo" src="./logo.png" alt="" hidden><span class="mobile-fallback">PS</span></span>
+          <span class="brand-copy"><strong>pandan sari</strong><small>WARKOP &amp; KITCHEN</small></span>
+        </div>
+        <div class="login-heading">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2 id="login-title">Masuk ke portal</h2>
+          <p>Gunakan akun yang terdaftar pada sistem.</p>
+        </div>
+        <form id="login-form" class="form-stack">
+          <label class="field">
+            <span>Username</span>
+            <input id="username" name="username" autocomplete="username" placeholder="Masukkan username" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <span class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+              <button id="toggle-password" class="password-toggle" type="button" aria-label="Tampilkan password">SHOW</button>
+            </span>
+          </label>
+          <div id="login-error" class="form-message" role="status" aria-live="polite"></div>
+          <button id="login-button" class="button button-primary button-wide" type="submit">
+            <span>Masuk ke dashboard</span><span aria-hidden="true">↗</span>
+          </button>
+          <button id="forgot-password-open" class="text-button" type="button">Lupa password?</button>
+        </form>
+        <div class="login-foot"><span class="secure-dot"></span> PRIVATE WORKSPACE <span class="foot-separator">·</span> PANDAN SARI</div>
+      </div>
+      <div class="login-caption">A LITTLE MORE CLARITY IN EVERY SHIFT.</div>
+    </section>
+  </main>
+
+  <div id="account-help-modal" class="modal-backdrop" hidden>
+    <section class="panel modal-card" role="dialog" aria-modal="true" aria-labelledby="forgot-password-title">
+      <div class="modal-heading">
+        <div><span class="section-kicker">ACCOUNT RECOVERY</span><h2 id="forgot-password-title">Reset password</h2></div>
+        <button id="account-help-close" class="icon-button" type="button" aria-label="Tutup">×</button>
+      </div>
+      <p class="muted">Kode verifikasi dikirim ke WhatsApp yang terdaftar. Kode berlaku 10 menit; password lama tidak pernah dikirim.</p>
+      <form id="forgot-password-form" class="form-panel">
+        <label class="field"><span>Username atau nomor HP terdaftar</span><input name="identifier" autocomplete="username" required></label>
+        <button id="forgot-password-button" class="button button-primary" type="submit">Kirim kode reset</button>
+      </form>
+      <form id="reset-password-form" class="form-panel" hidden>
+        <label class="field"><span>Username atau nomor HP</span><input name="identifier" required></label>
+        <label class="field"><span>Kode 6 digit</span><input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <label class="field"><span>Password baru</span><input name="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+        <label class="field"><span>Ulangi password baru</span><input name="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+        <button id="reset-password-button" class="button button-primary" type="submit">Simpan password baru</button>
+      </form>
+      <p id="account-help-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</body>
+</html>
